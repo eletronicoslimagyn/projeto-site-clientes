@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#551b3c">
+  <title>ZixLima Cosméticos</title>
+  <style>
+    :root {
+      --vinho:#551b3c; --rosa:#a94f76; --claro:#f9edf2;
+      --fundo:#fffaf7; --texto:#30232a; --borda:#eadde3;
+    }
+    * { box-sizing:border-box }
+    body { margin:0; color:var(--texto); background:var(--fundo); font:16px system-ui,sans-serif }
+    button,input,textarea { font:inherit }
+    .aviso-topo { padding:9px; text-align:center; color:white; background:var(--vinho) }
+    header { position:sticky; top:0; z-index:3; background:#fffaf7f2; border-bottom:1px solid var(--borda) }
+    .nav { max-width:1100px; min-height:72px; margin:auto; padding:10px 18px; display:flex; align-items:center; justify-content:space-between; gap:16px }
+    .marca { display:flex; align-items:center; gap:11px; color:var(--vinho); text-decoration:none; font-weight:800 }
+    .brasao { width:48px; height:48px; object-fit:contain; border-radius:10px }
+    .sub { display:block; color:#74656c; font-size:.75rem; font-weight:400 }
+    .nav a:last-child { color:var(--vinho); font-weight:700; text-decoration:none }
+    .hero { max-width:1100px; margin:24px auto; padding:48px 26px; border-radius:22px; color:white;
+      background:radial-gradient(circle at 85% 20%,#e6a3bf88,transparent 28%),linear-gradient(120deg,#551b3c,#a94f76) }
+    .hero h1 { margin:8px 0; font-size:clamp(2rem,5vw,3.4rem); line-height:1.1 }
+    .hero p { max-width:540px; line-height:1.6; color:#fff0f6 }
+    .hero a { display:inline-block; padding:11px 16px; border-radius:9px; color:var(--vinho); background:white; font-weight:700; text-decoration:none }
+    main { max-width:1100px; margin:auto; padding:0 18px }
+    h2 { color:var(--vinho) }
+    .layout { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr); gap:20px; align-items:start }
+    .produtos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px }
+    .card,.painel { padding:15px; background:white; border:1px solid var(--borda); border-radius:14px; box-shadow:0 8px 25px #3a14220b }
+    .card img { width:100%; height:175px; object-fit:cover; border-radius:9px; background:var(--claro) }
+    .card h3 { margin:7px 0; color:var(--vinho) }
+    .card p { color:#74656c }
+    .botao { width:100%; padding:11px 14px; border:0; border-radius:9px; color:white; background:var(--vinho); font-weight:700; cursor:pointer }
+    .botao:hover { background:var(--rosa) }
+    .linha { padding:11px 0; border-bottom:1px solid var(--borda) }
+    .linha small { display:block; margin:4px 0; color:#74656c }
+    .qtd { display:flex; align-items:center; gap:8px }
+    .qtd button { width:30px; height:30px; border:0; border-radius:7px; color:var(--vinho); background:var(--claro); cursor:pointer }
+    .total { margin:18px 0; font-size:1.1rem }
+    .vazio { color:#74656c }
+    footer { margin-top:48px; padding:30px 18px 75px; color:#fceef4; background:#341326 }
+    .rodape { max-width:1100px; margin:auto; display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:22px }
+    footer h3,footer h4 { margin:0 0 9px }
+    footer p { color:#ead4df }
+    footer a { color:white }
+    .redes { display:flex; flex-direction:column; gap:7px }
+    .whats { position:fixed; z-index:5; right:18px; bottom:18px; padding:13px 16px; border-radius:30px;
+      color:white; background:#168c58; text-decoration:none; font-weight:750; box-shadow:0 5px 18px #0003 }
+    .engrenagem { position:fixed; z-index:6; left:14px; bottom:15px; width:42px; height:42px; border:1px solid var(--borda);
+      border-radius:50%; color:#74656c; background:#fffaf7ed; font-size:21px; cursor:pointer; opacity:.75 }
+    .engrenagem:hover { opacity:1 }
+    .fundo-modal { position:fixed; z-index:10; inset:0; display:none; align-items:center; justify-content:center;
+      padding:14px; background:#180b12a8 }
+    .fundo-modal.aberto { display:flex }
+    .modal { width:min(640px,100%); max-height:90vh; overflow:auto; padding:21px; border-radius:16px; background:white }
+    .campo { display:flex; flex-direction:column; gap:5px; margin-bottom:12px }
+    .campo input,.campo textarea { padding:9px 11px; border:1px solid var(--borda); border-radius:8px }
+    .acoes-modal { display:flex; gap:10px; justify-content:flex-end; margin-top:14px }
+    .btn-sec { padding:9px 14px; border:1px solid var(--borda); border-radius:8px; background:var(--claro); color:var(--vinho); font-weight:700; cursor:pointer }
+    @media (max-width:760px) {
+      .layout,.produtos,.rodape { grid-template-columns:1fr }
+    }
+  </style>
+</head>
+<body>
+  <div class="aviso-topo">Atendimento rápido pelo WhatsApp • ZixLima Cosméticos</div>
+  <header>
+    <div class="nav">
+      <a class="marca" href="#topo">
+        <img class="brasao" src="imagens/logo.png" alt="Logo ZixLima Cosméticos" onerror="this.style.display='none'">
+        <span>
+          <span id="nome-site">ZixLima Cosméticos</span>
+          <span class="sub">Cuidados diários e fragrâncias</span>
+        </span>
+      </a>
+      <a href="#catalogo">Catálogo</a>
+    </div>
+  </header>
+
+  <section class="hero" id="topo">
+    <h1>Cuidado, presença e praticidade no dia a dia</h1>
+    <p>Monte seu pedido no carrinho e finalize direto no WhatsApp com atendimento rápido.</p>
+    <a href="#catalogo">Ver produtos</a>
+  </section>
+
+  <main id="catalogo">
+    <h2>Catálogo</h2>
+    <div class="layout">
+      <div class="produtos" id="lista-produtos"></div>
+      <aside class="painel">
+        <h3>Seu carrinho</h3>
+        <div id="itens-carrinho"><p class="vazio">Nenhum item adicionado ainda.</p></div>
+        <div class="total">Total: <strong id="valor-total">R$ 0,00</strong></div>
+        <button class="botao" id="btn-whatsapp" type="button">Finalizar no WhatsApp</button>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="rodape">
+      <div>
+        <h3 id="rodape-nome">ZixLima Cosméticos</h3>
+        <p id="rodape-privacidade"></p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <p id="rodape-email"></p>
+        <p id="rodape-whats"></p>
+      </div>
+      <div class="redes" id="rodape-redes">
+        <h4>Redes</h4>
+      </div>
+    </div>
+  </footer>
+
+  <a class="whats" id="whats-flutuante" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  <button class="engrenagem" id="btn-config" type="button" title="Configurações da loja">⚙</button>
+
+  <div class="fundo-modal" id="modal-config" aria-hidden="true">
+    <div class="modal">
+      <h3>Configurações da loja</h3>
+      <div class="campo">
+        <label for="cfg-nome">Nome do site</label>
+        <input id="cfg-nome" type="text">
+      </div>
+      <div class="campo">
+        <label for="cfg-whats">WhatsApp (com DDI + DDD, ex: 5562982565827)</label>
+        <input id="cfg-whats" type="text">
+      </div>
+      <div class="campo">
+        <label for="cfg-email">E-mail</label>
+        <input id="cfg-email" type="email">
+      </div>
+      <div class="campo">
+        <label for="cfg-priv">Texto de privacidade</label>
+        <textarea id="cfg-priv" rows="5"></textarea>
+      </div>
+      <div class="acoes-modal">
+        <button class="btn-sec" id="btn-fechar" type="button">Fechar</button>
+        <button class="botao" id="btn-salvar" type="button" style="width:auto">Salvar localmente</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRODUTOS = [
+      { id: 'hands-aloe', nome: 'Hands Aloe Vera Creme para Mãos', preco: 39.90, img: 'imagens/hands.jpg' },
+      { id: 'empire-trad', nome: 'Empire Eau de Parfum 100ml', preco: 149.90, img: 'imagens/empire.jpg' },
+      { id: 'prowhite', nome: 'Gel Dental ProWhite', preco: 24.90, img: 'imagens/prowhite.jpg' },
+      { id: 'dazzle', nome: 'Linha Dazzle', preco: 59.90, img: 'imagens/dazzle.jpg' }
+    ];
+
+    const CHAVE_CFG = 'zixlima_cosmeticos_cfg_v1';
+    const CHAVE_CAR = 'zixlima_cosmeticos_car_v1';
+    let cfg = {
+      siteName: 'ZixLima Cosméticos',
+      whatsapp: '5562982565827',
+      email: 'suporte@zixlima.com.br',
+      instagram: '',
+      facebook: '',
+      privacy: ''
+    };
+    let carrinho = {};
+
+    const fmt = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    function carregarEstado() {
+      try {
+        const salvoCfg = JSON.parse(localStorage.getItem(CHAVE_CFG) || 'null');
+        if (salvoCfg) cfg = { ...cfg, ...salvoCfg };
+      } catch (_) {}
+      try {
+        const salvoCar = JSON.parse(localStorage.getItem(CHAVE_CAR) || '{}');
+        if (salvoCar && typeof salvoCar === 'object') carrinho = salvoCar;
+      } catch (_) {}
+    }
+
+    function aplicarConfig() {
+      document.title = cfg.siteName || 'ZixLima Cosméticos';
+      document.getElementById('nome-site').textContent = cfg.siteName;
+      document.getElementById('rodape-nome').textContent = cfg.siteName;
+      document.getElementById('rodape-privacidade').textContent = cfg.privacy;
+      document.getElementById('rodape-email').textContent = cfg.email ? `E-mail: ${cfg.email}` : '';
+      document.getElementById('rodape-whats').textContent = cfg.whatsapp ? `WhatsApp: ${cfg.whatsapp}` : '';
+
+      const limpo = (cfg.whatsapp || '').replace(/\D/g, '');
+      const linkBase = limpo ? `https://wa.me/${limpo}` : '#';
+      document.getElementById('whats-flutuante').href = linkBase;
+    }
+
+    function renderProdutos() {
+      const box = document.getElementById('lista-produtos');
+      box.innerHTML = PRODUTOS.map((p) => `
+        <article class="card">
+          <img src="${p.img}" alt="${p.nome}" onerror="this.style.background='#f9edf2'">
+          <h3>${p.nome}</h3>
+          <p><strong>${fmt(p.preco)}</strong></p>
+          <button class="botao" type="button" onclick="addItem('${p.id}')">Adicionar ao carrinho</button>
+        </article>
+      `).join('');
+    }
+
+    window.addItem = function(id) {
+      carrinho[id] = (carrinho[id] || 0) + 1;
+      localStorage.setItem(CHAVE_CAR, JSON.stringify(carrinho));
+      renderCarrinho();
+    };
+
+    window.alterarQtd = function(id, delta) {
+      const nova = (carrinho[id] || 0) + delta;
+      if (nova <= 0) delete carrinho[id];
+      else carrinho[id] = nova;
+      localStorage.setItem(CHAVE_CAR, JSON.stringify(carrinho));
+      renderCarrinho();
+    };
+
+    function montarMensagem() {
+      const entradas = Object.entries(carrinho).filter(([, q]) => q > 0);
+      if (!entradas.length) return `Olá! Gostaria de falar com ${cfg.siteName}.`;
+      let total = 0;
+      const linhas = entradas.map(([id, qtd]) => {
+        const prod = PRODUTOS.find((item) => item.id === id);
+        if (!prod) return '';
+        const sub = prod.preco * qtd;
+        total += sub;
+        return `• ${qtd}x ${prod.nome} (${fmt(sub)})`;
+      }).filter(Boolean);
+      return `Olá! Gostaria de fazer o seguinte pedido na ${cfg.siteName}:\n\n${linhas.join('\n')}\n\nTotal: ${fmt(total)}`;
+    }
+
+    function renderCarrinho() {
+      const box = document.getElementById('itens-carrinho');
+      const totalEl = document.getElementById('valor-total');
+      const entradas = Object.entries(carrinho).filter(([, q]) => q > 0);
+      if (!entradas.length) {
+        box.innerHTML = '<p class="vazio">Nenhum item adicionado ainda.</p>';
+        totalEl.textContent = fmt(0);
+        return;
+      }
+      let total = 0;
+      box.innerHTML = entradas.map(([id, qtd]) => {
+        const prod = PRODUTOS.find((item) => item.id === id);
+        if (!prod) return '';
+        const sub = prod.preco * qtd;
+        total += sub;
+        return `
+          <div class="linha">
+            <strong>${prod.nome}</strong>
+            <small>${fmt(prod.preco)} cada • Subtotal: ${fmt(sub)}</small>
+            <div class="qtd">
+              <button type="button" onclick="alterarQtd('${id}', -1)">-</button>
+              <span>${qtd}</span>
+              <button type="button" onclick="alterarQtd('${id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      totalEl.textContent = fmt(total);
+    }
+
+    document.getElementById('btn-whatsapp').addEventListener('click', () => {
+      const limpo = (cfg.whatsapp || '').replace(/\D/g, '');
+      const texto = encodeURIComponent(montarMensagem());
+      const url = limpo ? `https://wa.me/${limpo}?text=${texto}` : `https://wa.me/?text=${texto}`;
+      window.open(url, '_blank', 'noopener');
+    });
+
+    const modal = document.getElementById('modal-config');
+    document.getElementById('btn-config').addEventListener('click', () => {
+      document.getElementById('cfg-nome').value = cfg.siteName || '';
+      document.getElementById('cfg-whats').value = cfg.whatsapp || '';
+      document.getElementById('cfg-email').value = cfg.email || '';
+      document.getElementById('cfg-priv').value = cfg.privacy || '';
+      modal.classList.add('aberto');
+      modal.setAttribute('aria-hidden', 'false');
+    });
+
+    function fecharModal() {
+      modal.classList.remove('aberto');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('btn-fechar').addEventListener('click', fecharModal);
+    document.getElementById('btn-salvar').addEventListener('click', () => {
+      cfg.siteName = document.getElementById('cfg-nome').value.trim() || 'ZixLima Cosméticos';
+      cfg.whatsapp = document.getElementById('cfg-whats').value.trim();
+      cfg.email = document.getElementById('cfg-email').value.trim();
+      cfg.privacy = document.getElementById('cfg-priv').value;
+      localStorage.setItem(CHAVE_CFG, JSON.stringify(cfg));
+      aplicarConfig();
+      fecharModal();
+    });
+
+    fetch('config.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (json && !localStorage.getItem(CHAVE_CFG)) {
+          cfg = { ...cfg, ...json };
+          aplicarConfig();
+        }
+      })
+      .catch(() => {});
+
+    carregarEstado();
+    aplicarConfig();
+    renderProdutos();
+    renderCarrinho();
+  </script>
+</body>
+</html>
