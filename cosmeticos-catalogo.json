@@ -1,0 +1,188 @@
+{
+  "config": {
+    "siteName": "ZixLima Cosméticos",
+    "whatsapp": "5562982565827",
+    "email": "suporte@zixlima.com.br",
+    "instagram": "",
+    "facebook": "",
+    "privacy": "Este site guarda os itens da sacola e a preferência de tema no navegador. Ao solicitar um pedido pelo WhatsApp, uma mensagem com seus itens, valores e eventuais observações é preparada para envio por você. A conversa e os dados enviados são tratados pelo WhatsApp e pela loja. Para dúvidas, escreva para suporte@zixlima.com.br."
+  },
+  "produtos": [
+    {
+      "id": "hnd-hands",
+      "cat": "Hinode",
+      "nome": "Hands Aloe Vera Creme para Mãos",
+      "desc": "Toque macio e hidratação diária para as mãos.",
+      "preco": 3990,
+      "promo": null,
+      "estoque": null,
+      "status": "disponivel",
+      "img": "imagens/hands.jpg"
+    },
+    {
+      "id": "hnd-empire",
+      "cat": "Hinode",
+      "nome": "Empire Eau de Parfum 100ml",
+      "desc": "Fragrância masculina intensa com presença marcante.",
+      "preco": 14990,
+      "promo": null,
+      "estoque": null,
+      "status": "disponivel",
+      "img": "imagens/empire.jpg"
+    },
+    {
+      "id": "hnd-prowhite",
+      "cat": "Hinode",
+      "nome": "Gel Dental ProWhite",
+      "desc": "Cuidado bucal diário com sensação limpa e refrescante.",
+      "preco": 2490,
+      "promo": null,
+      "estoque": null,
+      "status": "disponivel",
+      "img": "imagens/prowhite.jpg"
+    },
+    {
+      "id": "hnd-dazzle",
+      "cat": "Hinode",
+      "nome": "Linha Dazzle",
+      "desc": "Maquiagem versátil para realçar o olhar e os lábios.",
+      "preco": 5990,
+      "promo": null,
+      "estoque": null,
+      "status": "disponivel",
+      "img": "imagens/dazzle.jpg"
+    },
+    {
+      "id": "bot-malbec",
+      "cat": "O Boticário",
+      "nome": "Malbec Desodorante Colônia 100ml",
+      "desc": "Amadeirado intenso com assinatura clássica e marcante.",
+      "preco": 18990,
+      "promo": null,
+      "estoque": null,
+      "status": "disponivel",
+      "img": "imagens/boticario-malbec.jpg"
+    },
+    {
+      "id": "bot-lily",
+      "cat": "O Boticário",
+      "nome": "Lily Eau de Parfum 75ml",
+      "desc": "Bouquet floral sofisticado com fixação duradoura.",
+      "preco": 23990,
+      "promo": null,
+      "estoque": null,
+      "status": "disponivel",
+      "img": "imagens/boticario-lily.jpg"
+    },
+    {
+      "id": "bot-nuvem",
+      "cat": "O Boticário",
+      "nome": "Cuide-se Bem Nuvem Loção 400ml",
+      "desc": "Hidratação leve e perfumada para o corpo todo.",
+      "preco": 5990,
+      "promo": null,
+      "estoque": null,
+      "status": "disponivel",
+      "img": "imagens/boticario-nuvem.jpg"
+    },
+    {
+      "id": "bot-floratta",
+      "cat": "O Boticário",
+      "nome": "Floratta Red Desodorante Colônia 75ml",
+      "desc": "Floral frutal vibrante e feminino para todos os momentos.",
+      "preco": 13990,
+      "promo": null,
+      "estoque": null,
+      "status": "disponivel",
+      "img": "imagens/boticario-floratta.jpg"
+    },
+    {
+      "id": "eud-siage",
+      "cat": "Eudora",
+      "nome": "Siàge Kit Shampoo & Máscara",
+      "desc": "Tratamento capilar para brilho, maciez e movimento.",
+      "preco": 9490,
+      "promo": null,
+      "estoque": null,
+      "status": "disponivel",
+      "img": "imagens/eudora-siage.jpg"
+    },
+    {
+      "id": "eud-kissme",
+      "cat": "Eudora",
+      "nome": "Kiss Me Batom Matte",
+      "desc": "Cor intensa, acabamento matte e conforto nos lábios.",
+      "preco": 3790,
+      "promo": null,
+      "estoque": null,
+      "status": "disponivel",
+      "img": "imagens/eudora-kissme.jpg"
+    },
+    {
+      "id": "eud-velvet",
+      "cat": "Eudora",
+      "nome": "Velvet Cristal Creme Hidratante 250g",
+      "desc": "Cremosa e envolvente com toque aveludado na pele.",
+      "preco": 7490,
+      "promo": null,
+      "estoque": null,
+      "status": "disponivel",
+      "img": "imagens/eudora-velvet.jpg"
+    },
+    {
+      "id": "eud-impression",
+      "cat": "Eudora",
+      "nome": "Impression Eau de Parfum 100ml",
+      "desc": "Fragrância elegante para destacar sua presença.",
+      "preco": 16990,
+      "promo": null,
+      "estoque": null,
+      "status": "disponivel",
+      "img": "imagens/eudora-impression.jpg"
+    },
+    {
+      "id": "imp-masc",
+      "cat": "Importados",
+      "nome": "Perfume Importado Masculino 100ml",
+      "desc": "Perfumaria importada de alta fixação e sofisticação.",
+      "preco": 38990,
+      "promo": null,
+      "estoque": null,
+      "status": "disponivel",
+      "img": "imagens/importado-masc.jpg"
+    },
+    {
+      "id": "imp-fem",
+      "cat": "Importados",
+      "nome": "Perfume Importado Feminino 80ml",
+      "desc": "Essência importada marcante, refinada e envolvente.",
+      "preco": 41990,
+      "promo": null,
+      "estoque": null,
+      "status": "disponivel",
+      "img": "imagens/importado-fem.jpg"
+    },
+    {
+      "id": "imp-serum",
+      "cat": "Importados",
+      "nome": "Sérum Facial Importado Vitamina C 30ml",
+      "desc": "Cuidado facial concentrado para luminosidade e viço.",
+      "preco": 15990,
+      "promo": null,
+      "estoque": null,
+      "status": "disponivel",
+      "img": "imagens/importado-serum.jpg"
+    },
+    {
+      "id": "imp-mascara",
+      "cat": "Importados",
+      "nome": "Máscara Capilar Importada 250ml",
+      "desc": "Nutrição profunda para fios sedosos e alinhados.",
+      "preco": 14990,
+      "promo": null,
+      "estoque": null,
+      "status": "disponivel",
+      "img": "imagens/importado-mascara.jpg"
+    }
+  ]
+}
